@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#ff69b4" rx="100" />
+  <path d="M256 128l128 64-128 64-128-64 128-64zm0 160c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z" fill="#ffffff"/>
+  <text x="256" y="380" font-family="sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle">Exam</text>
+  <text x="256" y="450" font-family="sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle">Planner</text>
+</svg>

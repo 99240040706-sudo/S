@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Offline Exam Planner</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="logo-container">
+                <i class="ph ph-graduation-cap splash-icon"></i>
+            </div>
+            <h1 class="app-name">Offline Exam Planner</h1>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="greeting">
+                    <h2>Hello, Student! 👋</h2>
+                    <p>Ready to prep offline?</p>
+                </div>
+                <div class="profile-pic">
+                    <i class="ph ph-user"></i>
+                </div>
+            </div>
+            <div class="search-bar-container">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search notes, PDFs, formulas..." class="search-bar">
+            </div>
+        </header>
+
+        <main class="home-main">
+            <div class="dashboard-grid">
+                <!-- Row 1 -->
+                <div class="card nav-card" onclick="app.navigateTo('notes')">
+                    <div class="card-icon"><i class="ph ph-notebook"></i></div>
+                    <span class="card-title">Notes</span>
+                </div>
+                <div class="card nav-card" onclick="app.navigateTo('pdfs')">
+                    <div class="card-icon"><i class="ph ph-file-pdf"></i></div>
+                    <span class="card-title">PDFs</span>
+                </div>
+                <div class="card nav-card" onclick="app.navigateTo('quizzes')">
+                    <div class="card-icon"><i class="ph ph-exam"></i></div>
+                    <span class="card-title">Quizzes</span>
+                </div>
+                <div class="card nav-card" onclick="app.navigateTo('formulas')">
+                    <div class="card-icon"><i class="ph ph-function"></i></div>
+                    <span class="card-title">Formula Book</span>
+                </div>
+                <!-- Row 2 -->
+                <div class="card nav-card" onclick="app.navigateTo('planner')">
+                    <div class="card-icon"><i class="ph ph-calendar-check"></i></div>
+                    <span class="card-title">Study Planner</span>
+                </div>
+                <div class="card nav-card" onclick="app.navigateTo('reminders')">
+                    <div class="card-icon"><i class="ph ph-bell-ringing"></i></div>
+                    <span class="card-title">Reminders</span>
+                </div>
+                 <!-- Row 3 -->
+                <div class="card nav-card primary-card" onclick="app.navigateTo('simulator')">
+                    <div class="card-icon"><i class="ph ph-users-three"></i></div>
+                    <span class="card-title">Peer Teaching<br>Simulator</span>
+                </div>
+                <div class="card nav-card primary-card" onclick="app.navigateTo('chat')">
+                    <div class="card-icon"><i class="ph ph-chat-teardrop-text"></i></div>
+                    <span class="card-title">Offline<br>Study Chat</span>
+                </div>
+                 <!-- Extra Tool -->
+                <div class="card nav-card full-width" onclick="app.navigateTo('translator')">
+                    <div class="card-icon"><i class="ph ph-translate"></i></div>
+                    <div class="card-text-container">
+                        <span class="card-title">Offline Translator</span>
+                        <span class="card-subtitle">Quick offline text translation</span>
+                    </div>
+                    <i class="ph ph-caret-right arrow-icon"></i>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Translator Screen -->
+    <div id="translator-screen" class="screen">
+        <header class="sub-header">
+            <button class="back-btn" onclick="app.navigateHome()">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <h2>Translator</h2>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+
+        <main class="translator-main">
+            <div class="card translator-card">
+                <div class="language-selectors">
+                    <div class="select-group">
+                        <label>From</label>
+                        <select id="lang-from">
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    <div class="swap-icon-container">
+                        <i class="ph ph-arrows-left-right swap-icon"></i>
+                    </div>
+                    <div class="select-group">
+                        <label>To</label>
+                        <select id="lang-to">
+                            <option value="te">Telugu</option>
+                            <option value="hi">Hindi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <textarea id="source-text" placeholder="Enter text to translate..." rows="4"></textarea>
+                </div>
+                <button class="primary-btn translate-btn" onclick="app.translateText()">
+                    Translate Offline
+                </button>
+            </div>
+
+            <div class="translation-result" id="translation-result" style="display: none;">
+                <h3>Result</h3>
+                <div class="card result-card">
+                    <p id="translated-text"></p>
+                    <div class="result-actions">
+                        <button class="icon-btn" onclick="app.copyTranslation()"><i class="ph ph-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Classes Screen -->
+    <div id="classes-screen" class="screen">
+        <header class="sub-header">
+            <button class="back-btn" onclick="app.navigateHome()">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <h2>Select Class</h2>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+        <main class="list-main">
+            <div class="category-grid" id="class-grid">
+                <!-- Classes will be injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Subjects Screen -->
+    <div id="subjects-screen" class="screen">
+        <header class="sub-header">
+            <button class="back-btn" onclick="app.backToClasses()">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <h2 id="current-class-title">Subjects</h2>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+        <main class="list-main">
+            <div class="category-grid" id="subject-grid">
+                <!-- Subjects will be injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Resources Screen -->
+    <div id="resources-screen" class="screen">
+        <header class="sub-header">
+            <button class="back-btn" onclick="app.backToSubjects()">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <h2 id="current-resource-header">Resources</h2>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+        <main class="list-main">
+            <div class="category-grid" id="resource-grid">
+                <!-- Resources will be injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- PDFs Screen -->
+    <div id="pdfs-screen" class="screen">
+        <header class="sub-header">
+            <button class="back-btn" onclick="app.backToResources()">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <h2 id="current-pdf-list-title">Notes PDFs</h2>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+        <main class="list-main">
+            <div class="pdf-list" id="pdf-list">
+                <!-- PDFs will be injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- PDF Viewer Screen -->
+    <div id="pdf-viewer-screen" class="screen">
+        <header class="sub-header">
+            <button class="back-btn" onclick="app.backToPdfList()">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <h2 id="viewer-title">Reading Notes</h2>
+            <div style="width: 24px;"></div> <!-- Spacer -->
+        </header>
+        <main style="flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; background: #f0f0f0;">
+            <object id="pdf-frame" data="" type="application/pdf" style="flex: 1; border: none; width: 100%; height: 100%; min-height: 80vh;">
+                <div style="padding: 40px; text-align: center; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                    <i class="ph ph-warning-circle" style="font-size: 48px; margin-bottom: 16px;"></i>
+                    <p style="margin-bottom: 12px;">Your device requires an external app to view this PDF.</p>
+                    <a id="pdf-fallback-link" href="#" class="primary-btn" style="text-decoration: none; display: inline-block; width: auto; padding: 12px 24px;">Open PDF File</a>
+                </div>
+            </object>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                .then(registration => {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                })
+                .catch(err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
